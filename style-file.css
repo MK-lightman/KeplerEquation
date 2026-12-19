@@ -1,0 +1,56 @@
+  body { background: white; }
+
+  h2 { color: #293F7C; text-align: center; }
+
+  h1 {
+    color: white;
+    background: #293F7C;
+    margin: 1em;
+    text-align: center;
+    padding: 20px 40px;
+  }
+
+  b { color: #24aae1; margin: 10px; }
+
+  .special { text-align: center; }
+
+  p {
+    padding-left: 100px;
+    padding-right: 100px;
+    font-size: 1.2em;
+  }
+
+  .cit { font-size: 1.6em; }
+
+  /* --- ИСПРАВЛЕНО --- */
+  .image {
+    position: relative;        /* якорь для .legend */
+    display: inline-block;     /* ширина = ширине картинки */
+    left: 50%;                 /* центрирование по горизонтали */
+    transform: translateX(-50%);
+  }
+
+  .image img {
+    display: block;            /* убирает лишний зазор под картинкой */
+    max-width: 90vw;
+    height: auto;
+  }
+
+  .legend {
+    position: absolute;
+    right: 10px;                /* крайний левый нижний угол */
+    bottom: 10px;
+    margin: 0;                 /* сброс отступов от p */
+    padding: 0.1em 0.4em;      /* рамка чуть отдалена от текста */
+    background: white;
+    border: 1px solid black;
+    font-size: 1rem;
+    font-style: italic;
+    white-space: nowrap;
+  }
+  iframe {
+    width: 80%;
+    border: none;
+    margin: 0 auto;
+    display: block;
+  }

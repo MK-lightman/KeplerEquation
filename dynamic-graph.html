@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8">
+
+    <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=Byw9_DoQFyb98TOhOAMoH1rMmmkPKLGgB7ZH56wNBfnceiGAyOOxFdmV9BJDIU2wAIMGom4h6rY0IBSxt8ivjfWKqmPmoi0NhCJ_3mhIRglfu9TMhPU5sjJwSymhx_cMp6CjsXrIio7-USZDME4Wvp5TDDX9o6yMoODIUrJP3PiQOK9e7bnbTx0tplDnkRrSfriuY0lGsgmJlr66GCYhaza22YAME6CRY2SKXBUlDYH9oxkjQcLQhqKlHMTXm1QReE7T44ALG3RIJCZJ85YXRy2DMmudB_FzO8OLPZx3UAUDPNENyQYFm7MHTg-AxTEzGTC-XtQ-4tveXLUAdfZ377651twzkJx3ecJQBvF-2_aVg9XWIwEjkR_YjaIXeaWR1KfGQNsIVhxAWTLDKM_27FTbA4EimQoFxg1hep_oockOP90ULXfEN77IwYI2QTL5kuZjpNw-zOIOZuqlsdPH-Ine3G9THPAaFPIkFYrsesUp2mFLoUOmdxRX7yyEgn-YZrJPqGCYMgR3VHVzftxYfDcWzD75eK4X-AR5ppps19e38X_oMjfDGJ1PiiekkD3p34cK_emHIK8-xT2wIQlLN2bGnWWZZwUPIkWfpOAXHiAeiW3Up-dMFlehH3s9jWtl9qRAJ56S8TlTVY7Erc7bj7JwfpkAeaVd4eT87coYXNDocVKnC4bw9hb0BbW6cledqzr4lTPiJ479qQU-yQwmeeGnd5ScWDzemqw4diMPYWo" charset="UTF-8"></script><script defer src="https://eltaurus-lt.github.io/SquirrelsAndSpace/pLTlib/pLTlib.js"></script>
+    <link rel="stylesheet" href="https://eltaurus-lt.github.io/SquirrelsAndSpace/pLTlib/pLTlib.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    
+    <style>
+      /* стили для plt графиков */
+      .Plot {
+        margin-bottom: 2em;
+        background-color: #000000;
+        font-size: .7em;
+        --Color: rgb(175, 175, 175);
+
+      }
+      
+      #plot1 {
+        fill: none;
+        stroke: #24aae1;
+        stroke-width: 20%;
+      }
+      #label {
+        background: rgb(175, 175, 175);
+      }
+
+
+
+
+    </style>
+  </head>
+  <body>
+    <div class="Plot" PlotRange="[-6.5, 6.5]" AspectRatio="1" style="width: 50%; margin: 0 auto";>
+      <svg class="Layer" id="plotCanvas">
+        <path id = "plot1"></path>
+        <circle id = "sputnik" r="0.3" cx=3 cy=3 fill="#fff" stroke="none" stroke-width="0.05"></circle>
+        <g transform="translate(-4, 3) scale(1,-1)">
+          <rect x="-0.2" y="-0.8" width="2.9" height="1.0" fill="#fff" rx="0.2"/>
+          <text id="label" x="0" y="0" font-size="0.7" fill="black">text</text>
+        </g>
+      </svg>
+      <svg class="Layer">
+        <circle id= "sun" r=0.8 fill="#ffdd18" stroke="#f15a29" stroke-width="20%"/>
+      
+      </svg>
+     
+      <div class="Layer" Axes Arrowheads Ticks=1 AxisLabelX="$$X$$" AxisLabelY="$$Y$$"></div>
+    </div>
+
+
+    <div style="width: 50%; margin: 0.5em auto; display: flex; align-items: center; gap: 0.5em;"> 
+      <div style="margin-top: 0.2em;">
+        k  
+      </div>
+      <input pltvar="k" type="range" min=0 max=6.283 step="any" value=4 style="width: 100%; display: block; accent-color: #24aae1;">
+    </div>
+    
+    <div style="width: 50%; margin: 0.5em auto; display: flex; align-items: center; gap: 0.5em;"> 
+      <div style="margin-top: 0.2em;">
+        e  
+      </div>
+      <input pltvar="e" type="range" min=0 max=0.9 step="any" value=0.4 style="width: 100%; display: block; accent-color: #24aae1;">
+    </div>
+
+
+    <script>  
+      // общие скрипты
+      document.addEventListener("DOMContentLoaded", () => {    
+        // статические plt скрипты
+        function ellipse (phi, k, e){
+          a = 4;
+          r = a*(1-e**2)/(1 + e*Math.cos(phi));
+          return [
+            r * Math.cos(phi) * Math.cos(k) - r * Math.sin(phi) * Math.sin(k),
+            r * Math.sin(phi) * Math.cos(k) + r * Math.cos(phi) * Math.sin(k)
+          ];
+        }
+/*
+        plot1.ParametricPlot(ellipse, plt.Subdivide([0, 6.28], 30), "ellip");
+*/      phi = 0;
+        
+        plt.dynamic.push(({k, e}) => {
+          // динамические plt скрипты
+          label.textContent = `e = ${e.toFixed(2)}`;
+          const curve = (phi) => ellipse(phi, k, e);
+          plot1.ParametricSplinePlot(curve, plt.Subdivide([0, 6.3], 20));
+        });
+
+        plt.dynamic.push(({ k,e }) => {
+          const [x, y] = ellipse(phi, k, e);
+          sputnik.setAttribute("cx", x);
+          sputnik.setAttribute("cy", y);
+        });
+        
+
+        function animate() {
+          phi += 0.02;
+          if (phi > 2 * Math.PI) phi -= 2 * Math.PI;
+          plt.update(); 
+          requestAnimationFrame(animate);
+        }
+        animate();
+        plt.update();
+      });
+    </script>
+
+  </body>
+</html>
